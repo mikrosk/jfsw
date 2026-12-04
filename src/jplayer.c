@@ -66,7 +66,6 @@ BOOL WeaponOK(PLAYERp pp);
 #define ENDALPHANUM   4701
 #define MINIFONT      2930  // Start of small font, it's blue for good palette swapping
 
-#define NUMPAGES 1
 #define NUMOFFIRSTTIMEACTIVE 100  // You can save up to 100 strings in the message history queue
 
 char pus, pub;  // Global text vars
