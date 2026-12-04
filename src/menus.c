@@ -5066,6 +5066,7 @@ FadeIn(unsigned char startcolor, unsigned int clicks)
             }
 
         set_pal(&temp_pal[0]);
+        if (paletteneedsframe()) nextpage();
 
         // Delay clicks
         Fade_Timer(clicks);
@@ -5145,6 +5146,7 @@ FadeOut(unsigned char targetcolor, unsigned int clicks)
 
 
         set_pal(&temp_pal[0]);
+        if (paletteneedsframe()) nextpage();
 
         // Delay clicks
         Fade_Timer(clicks);
