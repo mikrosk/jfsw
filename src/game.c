@@ -218,7 +218,7 @@ TRUE, // voxels
 FALSE, // stats
 FALSE, // mouse aiming on
 FALSE, // play cd
-"track??.ogg", // ogg track name
+"track??.wav", // ogg track name
 8, // panel scale
 };
 GAME_SET gs;

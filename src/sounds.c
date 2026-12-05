@@ -482,7 +482,7 @@ PlaySong(char *song_file_name, int cdaudio_track, BOOL loop, BOOL restart)
                 }
             } else {
                 buildprintf("Make sure to have \"??\" as a placeholder for the track number in your OggTrackName!\n");
-                buildprintf("  e.g. OggTrackName = \"MUSIC/Track??.ogg\"\n");
+                buildprintf("  e.g. OggTrackName = \"MUSIC/Track??.wav\"\n");
             }
         }
     }
