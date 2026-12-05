@@ -64,7 +64,7 @@ void MNU_DrawStringLarge(short x, short y, const char *string);
 // Functions from my other engine
 //void Get_Palette (unsigned char *pal);
 //void Set_Palette(unsigned char *buff);
-//void Fade_Timer(int clicks);
+//void Fade_Timer(int start, int clicks);
 void FadeIn( unsigned char targetcolor, unsigned int clicks );
 void FadeOut( unsigned char targetcolor, unsigned int clicks );
 VOID ResetPalette(PLAYERp pp);

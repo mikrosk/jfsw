@@ -5000,20 +5000,15 @@ Set_Palette(unsigned char *buff)
 //unsigned int *clock  = (unsigned int *)0x046C;
 
 void
-Fade_Timer(int clicks)
+Fade_Timer(int start, int clicks)
     {
-//        unsigned int now;
-    int now;
-
-    now = totalclock;
-
-    while (abs(totalclock - now) < clicks) handleevents();
+    while (abs(totalclock - start) < clicks) handleevents();
     }
 
 void
 FadeIn(unsigned char startcolor, unsigned int clicks)
     {
-    int i, palreg, usereg, tmpreg1 = 0, tmpreg2 = 0;
+    int i, palreg, usereg, tmpreg1 = 0, tmpreg2 = 0, now;
     RGB_color color;
     unsigned char temp_pal[768], *palette;
 
@@ -5066,17 +5061,18 @@ FadeIn(unsigned char startcolor, unsigned int clicks)
             }
 
         set_pal(&temp_pal[0]);
+        now = totalclock;
         if (paletteneedsframe()) nextpage();
 
         // Delay clicks
-        Fade_Timer(clicks);
+        Fade_Timer(now, clicks);
         }
     }
 
 void
 FadeOut(unsigned char targetcolor, unsigned int clicks)
     {
-    int i, palreg, usereg = 0, tmpreg1 = 0, tmpreg2 = 0;
+    int i, palreg, usereg = 0, tmpreg1 = 0, tmpreg2 = 0, now;
     RGB_color color;
     unsigned char temp_pal[768];
 
@@ -5146,10 +5142,11 @@ FadeOut(unsigned char targetcolor, unsigned int clicks)
 
 
         set_pal(&temp_pal[0]);
+        now = totalclock;
         if (paletteneedsframe()) nextpage();
 
         // Delay clicks
-        Fade_Timer(clicks);
+        Fade_Timer(now, clicks);
         }
     }
 
